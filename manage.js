@@ -9,7 +9,7 @@ function difference(){
  const out=[];
  for(const a of draft.assets){let old=online.assets.find(b=>b.id===a.id);if(!old||JSON.stringify(old)!==JSON.stringify(a))out.push((old?'修改 ':'新增 ')+a.id)}
  for(const a of online.assets)if(!draft.assets.some(b=>a.id===b.id))out.push('移除 '+a.id);
- if(['intro','coverage','gaps'].some(k=>JSON.stringify(online[k])!==JSON.stringify(draft[k])))out.push('首页或图表已修改');
+ if(['intro','coverage'].some(k=>JSON.stringify(online[k])!==JSON.stringify(draft[k])))out.push('首页或图表已修改');
  return out
 }
 function status(){
@@ -35,7 +35,7 @@ function show(i){
  const r=draft.assets[i]||{};
  $('#fTitle').textContent=i===-1?'首页文字与图表':i===-2?'新增资产':'编辑 '+r.id;
  if(i===-1){
-  let content=field('intro','首页简介',draft.intro,'area',true)+field('gaps','数据缺口，每行一条',draft.gaps.join('\n'),'area',true,true);
+  let content=field('intro','首页简介',draft.intro,'area',true);
   if(draft.coverage){
    const c=draft.coverage;
    content+=field('ti','团簇数量，按每簇含 0、1、2、3、4 个 Ti 的次序填写',c.ti.join(', '),'',true)+field('sizes','各组总数，依次为 PE、PP、E/P',c.sizes.join(', '),'',true);
@@ -44,8 +44,8 @@ function show(i){
   $('#fields').innerHTML=content;
   $('#help').textContent='同一行的数字用逗号分隔。只有数据范围确实变化时才调整图表，图表数字与单项计数需要分别维护。'
  }else{
-  $('#fields').innerHTML=Object.keys(labels).map(k=>field(k,labels[k],r[k]??'',(['summary','fields','use','limit'].includes(k)?'area':['url','extraUrl'].includes(k)?'url':k==='count'?'number':''),['summary','fields','use','limit','source','url','extra','extraUrl','highlight'].includes(k),['highlight','extra','extraUrl'].includes(k),['kind','stage'].includes(k)?[...new Set(draft.assets.map(x=>x[k]))]:[])).join('');
-  $('#help').textContent='编号用于分享链接，创建后保持不变。来源链接请使用 HTTPS。填写首页指标名称即可显示该项数量，首页最多展示 4 项。'
+  $('#fields').innerHTML=Object.keys(labels).map(k=>field(k,labels[k],r[k]??'',(['summary','fields','use','limit'].includes(k)?'area':k==='count'?'number':''),['summary','fields','use','limit','highlight'].includes(k),k==='highlight',['kind','stage'].includes(k)?[...new Set(draft.assets.map(x=>x[k]))]:[])).join('');
+  $('#help').textContent='编号用于分享链接，创建后保持不变。填写首页指标名称即可显示该项数量，首页最多展示 4 项。'
  }
 }
 function record(newDraft,i,updateDate=true){
@@ -67,7 +67,7 @@ function apply(){
   const vals=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
   let d=clone(draft),i=current;
   if(i===-1){
-   d.intro=vals.intro;d.gaps=vals.gaps.split('\n').map(t=>t.trim()).filter(Boolean);
+   d.intro=vals.intro;
    if(d.coverage){
     d.coverage.ti=numbers(vals.ti);d.coverage.sizes=numbers(vals.sizes);
     d.coverage.properties=d.coverage.properties.map(([k],j)=>[k,...numbers(vals['prop'+j])])
@@ -105,24 +105,19 @@ function parseCSV(body){
  if(quoted)throw Error('CSV 有未闭合的引号');
  row.push(cell);if(row.some(x=>x.trim()))rows.push(row);
  const names=rows.shift()?.map(s=>s.trim())||[],keys=Object.keys(labels);
- if(new Set(names).size!==names.length||names.length!==keys.length||!Object.values(labels).every(col=>names.includes(col)))throw Error('CSV 表头与模板不同，请下载模板并保留全部列');
+ // Accept an older 15-column sheet but import only the current public columns.
+ const legacy=['来源','来源链接','补充来源','补充链接'];
+ const oldFormat=names.length===keys.length+legacy.length&&legacy.every(col=>names.includes(col));
+ if(new Set(names).size!==names.length||(!oldFormat&&names.length!==keys.length)||!Object.values(labels).every(col=>names.includes(col)))throw Error('CSV 表头与模板不同，请下载模板并保留全部列');
  if(!rows.length)throw Error('CSV 没有数据行');
  let seen=new Set();
  return rows.map((cells,i)=>{
-  if(cells.length!==keys.length)throw Error('第 '+(i+2)+' 行的列数不正确');
+  if(cells.length!==names.length)throw Error('第 '+(i+2)+' 行的列数不正确');
   const o=Object.fromEntries(keys.map(k=>[k,cells[names.indexOf(labels[k])].trim()]));
   if(seen.has(o.id))throw Error('CSV 内有重复编号 '+o.id);
   if(!/^\d+$/.test(o.count))throw Error('请核对 '+o.id+' 的数量');
   seen.add(o.id);o.count=Number(o.count);return o
  })
-}
-function pick(obj,keys){return Object.fromEntries(keys.filter(k=>Object.hasOwn(obj,k)).map(k=>[k,obj[k]]))}
-function clean(obj){
- validate(obj);
- let data=pick(obj,['updated','intro','assets','coverage','gaps']);
- data.assets=data.assets.map(r=>pick(r,Object.keys(labels)));
- if(data.coverage)data.coverage=pick(data.coverage,['ti','sizes','properties']);
- return data
 }
 $('#import').onclick=()=>{if(!dirty||apply())$('#infile').click()};
 $('#infile').onchange=async e=>{

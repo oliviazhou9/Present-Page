@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <title>维护目录 · PP Atlas</title>
-<script defer src="base.js?v=2"></script>
-<script defer src="manage.js?v=4"></script>
+<script defer src="base.js?v=3"></script>
+<script defer src="manage.js?v=5"></script>
 <style>
 .editor{padding:36px 0 64px}.editor h1{font-size:32px;letter-spacing:-.6px;margin:0 0 12px}.editor h2{font-size:21px}.editor p,.editor li,dialog p,dialog li{color:#50696b;font-size:14px}.editor p{max-width:800px}.editor .bar{height:auto}
 .edBar,.commands,.foot,.previewbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.commands{justify-content:start;margin:25px 0 17px}.commands .btn,.foot .btn,.previewbar .btn,.edBar .btn{font-size:13px;height:39px;padding-inline:14px}
@@ -27,7 +27,7 @@ label.field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#375355
 <header class="edTop"><div class="wrap bar"><a href="./" class="brand"><img src="mark.svg" width="36" height="38" alt="">PP Atlas</a><a class="btn light" href="./" target="_blank" rel="noopener" data-i="ext">公开页面</a></div></header>
 <main class="wrap editor">
 <div class="edBar"><h1>维护数据目录</h1><span id="status" class="status" role="status">正在读取公开目录…</span></div>
-<p>此工具只在当前浏览器处理草稿。访客无法改写线上内容。发布需登录有仓库写入权限的 GitHub 账号，提交后文件及版本历史将公开。请只填写可公开的摘要与链接。</p>
+<p>此工具只在当前浏览器处理草稿。访客无法改写线上内容。发布需登录有仓库写入权限的 GitHub 账号，提交后文件及版本历史将公开。请只填写可公开的内容。</p>
 <div id="controls" hidden>
 <div class="commands"><button id="add" class="btn solid" data-i="plus">新增资产</button><button class="btn light" id="import" data-i="upload">导入 CSV / JSON</button><input type="file" accept=".csv,.json" id="infile" hidden><button id="export" class="btn light" data-i="download">导出 JSON</button><button id="preview" class="btn light" data-i="grid">预览</button><button id="prep" class="btn solid" data-i="share">发布到 GitHub</button><button class="toolLink" id="template">下载 CSV 模板</button><button id="reset" class="toolLink">重新载入线上版</button></div>
 <p id="bad" role="alert"></p>
@@ -35,9 +35,9 @@ label.field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#375355
 <div class="sidebar panel" id="list"></div><select id="mobileChoice" aria-label="选择要编辑的资产"></select>
 <form class="panel" id="entryForm" autocomplete="off"><h2 id="fTitle"></h2><div id="fields" class="formgrid"></div><p id="help"></p><div class="foot"><button id="del" type="button" class="remove">删除此项</button><button type="submit" class="btn solid">保存到本机草稿</button></div></form>
 </div>
-<details class="more"><summary>批量更新、添加公开附件与版本恢复</summary><ol>
+<details class="more"><summary>批量更新与版本恢复</summary><ol>
 <li>用 Excel 打开 CSV 模板，沿用第一行列名，填好后保存为 UTF-8 CSV。导入时相同编号覆盖，同表新编号追加，未出现的条目保留。JSON 用于恢复整份目录，包含图表和首页信息。</li>
-<li>若要提供允许公开下载的附件，可先在 <a href="https://github.com/oliviazhou9/Present-Page/upload/gh-pages" target="_blank" rel="noopener">GitHub 上传页</a> 上传并提交，再将公开链接填在“补充链接”，同时填写“补充来源”。请勿提交原始内部资料、令牌或受限全文。</li>
+<li>导入旧版 CSV 或 JSON 时只保留当前公开的字段。请另存原文件，以便日后查阅原始记录。</li>
 <li>本机草稿与当前浏览器绑定，清理网站缓存或换设备前请导出 JSON。提交前检查 GitHub 差异，避免覆盖他人的更新。历史版本可从 <a target="_blank" rel="noopener" href="https://github.com/oliviazhou9/Present-Page/commits/gh-pages/catalog.json">目录修改记录</a> 中找回。</li>
 </ol></details>
 </div>

@@ -6,7 +6,7 @@ const symbol=id=>({'ZN-01':'box','ZN-02':'site','ZN-03':'layers','ZN-04':'rings'
 const tab=t=>'<button data-stage="'+esc(t)+'" aria-pressed="'+(!t)+'" class="'+(!t?'selected':'')+'">'+esc(t||'全部')+'</button>';
 const uniq=field=>[...new Set(data.assets.map(a=>a[field]))];
 function render(d){
- data=validate(d);
+ data=d;
  $('#intro').textContent=data.intro;
  $('#stamp').append('更新于 '+data.updated.replaceAll('-','.'));
  $('#total').textContent=data.assets.length;
@@ -15,16 +15,10 @@ function render(d){
  $('#metrics').innerHTML=metrics.map(a=>'<button class="metric" data-entry="'+a.id+'"><span class="tile">'+icon(symbol(a.id))+'</span><span><b>'+fmt(a.count)+'</b><small>'+esc(a.highlight)+'</small></span></button>').join('');
  $('#tabs').innerHTML=['',...uniq('stage')].map(tab).join('');
  $('#kind').innerHTML='<option value="">全部类型</option>'+uniq('kind').map(s=>'<option>'+esc(s)+'</option>').join('');
- const refs=new Map();
- for(const a of data.assets)if(!refs.has(a.url))refs.set(a.url,a);
- $('#sourceCount').textContent=refs.size;
- $('#refs').innerHTML=[...refs.values()].map(a=>'<a class="refLink" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(a.source)+'<small>'+esc(a.url.replace('https://doi.org/',''))+'</small></span>'+icon('ext')+'</a>').join('');
  plots(); filter(); navigate(); updateNav()
 }
 function plots(){
  const c=data.coverage;
- $('#gaps').innerHTML=data.gaps.map(t=>'<li>'+esc(t)+'</li>').join('');
- $('#gaps').parentNode.hidden=!data.gaps.length;
  if(!c){$('#plots').hidden=true;return}
  let n=c.ti.reduce((a,b)=>a+b,0),max=Math.max(1,...c.ti);
  const bars=c.ti.map((v,i)=>'<div style="height:'+v/max*92+'%" title="每簇 '+i+' 个 Ti · '+v+' 个构型"><b>'+fmt(v)+'</b><span>'+i+'</span></div>').join('');
@@ -40,7 +34,7 @@ function filter(){
 function setStage(t){stage=t;document.querySelectorAll('[data-stage]').forEach(b=>{b.classList.toggle('selected',b.dataset.stage===stage);b.setAttribute('aria-pressed',b.dataset.stage===stage)});filter()}
 function table(){
  const first=(page-1)*batch, end=Math.min(first+batch,listed.length), pages=Math.ceil(listed.length/batch);
- $('#records').innerHTML=listed.slice(first,end).map(a=>'<button class="row" data-entry="'+a.id+'"><span class="name"><span class="mini k'+group(a.kind)+'">'+icon(symbol(a.id))+'</span><span><b>'+esc(a.title)+'</b><small>'+a.id+'　/　'+esc(a.stage)+'</small></span></span><span class="type k'+group(a.kind)+'">'+esc(a.kind)+'</span><span class="amount"><b>'+fmt(a.count)+'</b>'+esc(a.unit)+'</span><span class="cite">'+esc(a.source.replace(' 等','').split(' · ').slice(0,2).join(' · '))+'</span>'+icon('arrow')+'</button>').join('')||'<div class="empty">没有找到匹配的数据资产。<button id="reset" class="btn light">清空筛选</button></div>';
+ $('#records').innerHTML=listed.slice(first,end).map(a=>'<button class="row" data-entry="'+a.id+'"><span class="name"><span class="mini k'+group(a.kind)+'">'+icon(symbol(a.id))+'</span><span><b>'+esc(a.title)+'</b><small>'+a.id+'　/　'+esc(a.stage)+'</small></span></span><span class="type k'+group(a.kind)+'">'+esc(a.kind)+'</span><span class="amount"><b>'+fmt(a.count)+'</b>'+esc(a.unit)+'</span>'+icon('arrow')+'</button>').join('')||'<div class="empty">没有找到匹配的数据资产。<button id="reset" class="btn light">清空筛选</button></div>';
  const btn=(p,txt,tag,cls='')=>'<button aria-label="'+tag+'" data-p="'+p+'" class="'+cls+'" '+(p===page?'aria-current="page"':'')+(p>pages||p<1?' disabled':'')+'>'+txt+'</button>';
  $('#pages').innerHTML='<small role="status">'+(end?first+1+'–'+end+' / '+listed.length+' 项':'0 项')+'</small>'+(pages>1?btn(page-1,icon('arrow'),'上一页','back')+Array.from({length:Math.min(3,pages)},(_,i)=>i+Math.max(1,Math.min(pages-2,page-1))).map(p=>btn(p,p,'第 '+p+' 页',p===page?'current':'')).join('')+btn(page+1,icon('arrow'),'下一页'):'')
 }
@@ -50,7 +44,7 @@ function modal(meta,html){
 }
 function entry(a){
  showing=a.id;
- modal(a.id+'　/　'+a.stage,'<h2 id="sheetTitle">'+esc(a.title)+'</h2><div class="dnum"><b>'+fmt(a.count)+' '+esc(a.unit)+'</b><span class="type k'+group(a.kind)+'">'+esc(a.kind)+'</span></div><p>'+esc(a.summary)+'</p>'+[['主要字段',a.fields],['适用范围',a.use],['使用限制',a.limit]].map(([k,t])=>'<h3>'+k+'</h3><p>'+esc(t)+'</p>').join('')+'<h3>数据来源</h3>'+ext(a.source,a.url,'src')+(a.extra?ext(a.extra,a.extraUrl,'src'):'')+'<div class="dfoot"><button id="link" class="btn solid">'+icon('share')+'复制条目链接</button><button id="one" class="btn light">'+icon('download')+'下载摘要</button></div>');
+ modal(a.id+'　/　'+a.stage,'<h2 id="sheetTitle">'+esc(a.title)+'</h2><div class="dnum"><b>'+fmt(a.count)+' '+esc(a.unit)+'</b><span class="type k'+group(a.kind)+'">'+esc(a.kind)+'</span></div><p>'+esc(a.summary)+'</p>'+[['主要字段',a.fields],['适用范围',a.use],['使用限制',a.limit]].map(([k,t])=>'<h3>'+k+'</h3><p>'+esc(t)+'</p>').join('')+'<div class="dfoot"><button id="link" class="btn solid">'+icon('share')+'复制条目链接</button><button id="one" class="btn light">'+icon('download')+'下载摘要</button></div>');
  $('#link').onclick=()=>share(siteURL+'#asset/'+a.id,true);
  $('#one').onclick=()=>download([a],a.id)
 }
@@ -90,7 +84,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',()=>{if(data)navigate()});window.addEventListener('scroll',updateNav,{passive:true});
 $('#model').onclick=async()=>{
- modal('三维结构  /  8MgCl2_2TiCl4_0','<h2 id="sheetTitle">(MgCl₂)₈(TiCl₄)₂ 团簇</h2><canvas id="spin" tabindex="0" aria-label="团簇模型，拖动或使用方向键旋转"></canvas><div class="rot"><span>拖动或按方向键旋转</span><button id="restore">复位</button></div><p>绿色为 Mg，银灰色为 Cl，橙色为 Ti。连线按金属与 Cl 之间 3.0 Å 的距离截断绘制。球的大小仅用于区分元素。</p><p>坐标取自 Takasao 等的 DFT 优化结构。经平移、旋转并重新渲染，保留原子间的相对位置。</p>'+ext('Takasao 等 · Mendeley Data V2','https://doi.org/10.17632/c2cv8pg5d8.2','src')+ext('数据许可 · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','src'));
+ modal('三维结构  /  8MgCl2_2TiCl4_0','<h2 id="sheetTitle">(MgCl₂)₈(TiCl₄)₂ 团簇</h2><canvas id="spin" tabindex="0" aria-label="团簇模型，拖动或使用方向键旋转"></canvas><div class="rot"><span>拖动或按方向键旋转</span><button id="restore">复位</button></div><p>绿色为 Mg，银灰色为 Cl，橙色为 Ti。连线按金属与 Cl 之间 3.0 Å 的距离截断绘制。球的大小仅用于区分元素。</p><p>模型基于 DFT 优化结构，经平移、旋转和重新渲染，保留原子间的相对位置。</p>');
  try{const m=await (await fetch('model.json')).json();if($('#spin'))viewer(m)}catch{if($('#spin'))$('#spin').outerHTML='<img src="cluster.webp" alt="团簇结构">';if($('.rot'))$('.rot').hidden=true}
 };
 function viewer(m){
@@ -118,8 +112,8 @@ function viewer(m){
 (async()=>{
  try{
   const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window;
-  if(preview){const pending=JSON.parse(sessionStorage.getItem('pp-atlas-preview')||'null');if(pending){render(pending);$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
+  if(preview){const pending=JSON.parse(sessionStorage.getItem('pp-atlas-preview')||'null');if(pending){render(clean(pending));$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
   render(await getData());
-  if(/^#(catalog|sources|coverage)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
+  if(/^#(catalog|coverage)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
  }catch(e){$('#failure').hidden=false;$('#failure').innerHTML=esc(e.message)+'。请刷新，或直接查看 <a href="catalog.json">目录文件</a>。'}
 })();
