@@ -2,7 +2,7 @@
 let data, stage='', page=1, listed=[], showing='';
 const batch=6, dlg=$('#detail'), siteURL=location.href.split(/[?#]/)[0];
 const group=k=>['计算数据','文献实验','衍生数据'].indexOf(k)<0?3:['计算数据','文献实验','衍生数据'].indexOf(k);
-const symbol=id=>({'ZN-01':'box','ZN-02':'site','ZN-03':'layers','ZN-04':'rings','ID-01':'rings','ID-02':'flask','KT-02':'site','PP-01':'box','MD-01':'layers'})[id]||'chart';
+const symbol=id=>({'ZN-01':'box','ZN-02':'site','ZN-03':'layers','ZN-04':'rings','ZN-06':'layers','ZN-07':'box','ZN-08':'site','ZN-12':'layers','ZN-13':'grid','ID-01':'rings','ID-02':'flask','KT-02':'site','PP-01':'box','MD-01':'layers'})[id]||'chart';
 const tab=t=>'<button data-stage="'+esc(t)+'" aria-pressed="'+(!t)+'" class="'+(!t?'selected':'')+'">'+esc(t||'全部')+'</button>';
 const uniq=field=>[...new Set(data.assets.map(a=>a[field]))];
 function render(d){
@@ -19,6 +19,9 @@ function render(d){
 }
 function plots(){
  const c=data.coverage;
+ document.querySelectorAll('#screening [data-entry]').forEach(button=>{
+  button.hidden=!data.assets.some(item=>item.id===button.dataset.entry)
+ });
  if(!c){$('#plots').hidden=true;return}
  let n=c.ti.reduce((a,b)=>a+b,0),max=Math.max(1,...c.ti);
  const bars=c.ti.map((v,i)=>'<div style="height:'+v/max*92+'%" title="每簇 '+i+' 个 Ti · '+v+' 个构型"><b>'+fmt(v)+'</b><span>'+i+'</span></div>').join('');
@@ -74,13 +77,13 @@ $('#download').onclick=()=>{if(data)download(data.assets,data.updated)};
 $('#q').oninput=filter;$('#kind').onchange=filter;
 $('#close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()}});
-dlg.onclose=()=>{if(showing&&location.hash==='#asset/'+showing)history.replaceState(null,'',location.pathname+location.search+'#catalog');showing=''};
+dlg.onclose=()=>{if(showing&&location.hash==='#asset/'+showing)history.replaceState(null,'',location.pathname+location.search+(history.state?.fromCoverage?'#coverage':'#catalog'));showing=''};
 document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el)return;
  if(el.hasAttribute('data-stage'))setStage(el.dataset.stage);
  if(el.id==='reset'){$('#q').value='';$('#kind').value='';setStage('')}
  if(el.dataset.p){page=+el.dataset.p;table();$('#catalog').scrollIntoView({block:'start'});$('.pages .current')?.focus({preventScroll:true})}
- if(el.dataset.entry){history.pushState(null,'','#asset/'+el.dataset.entry);navigate()}
+ if(el.dataset.entry){history.pushState(el.closest('#screening')?{fromCoverage:true}:null,'','#asset/'+el.dataset.entry);navigate()}
 });
 window.addEventListener('hashchange',()=>{if(data)navigate()});window.addEventListener('scroll',updateNav,{passive:true});
 window.addEventListener('resize',updateNav);

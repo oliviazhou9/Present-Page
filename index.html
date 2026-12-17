@@ -11,11 +11,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="sections.css?v=4">
+<link rel="stylesheet" href="sections.css?v=5">
 <link rel="preload" href="cluster.webp" as="image">
 <title>抗冲聚丙烯数据资产库 · PP Atlas</title>
 <script defer src="base.js?v=3"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">跳到数据目录</a>
@@ -53,6 +53,82 @@
 <p class="hint" data-i="info">同一构型可包含多个 Ti 位点，同一分子可对应多个实验条件。各项数量按各自单位统计，不作加总。</p>
 </section>
 <section class="wrap section" id="coverage"><div class="sectionTitle"><h2>数据覆盖</h2></div>
+<div class="plots study-grid" id="screening">
+  <article class="plot study">
+    <div class="study-top">
+      <h3>xTB 单点计算覆盖率</h3>
+      <fieldset class="scope-toggle" aria-label="选择构型范围">
+        <label><input type="radio" name="xtb-scope" value="first" checked><span>全库</span></label>
+        <label><input type="radio" name="xtb-scope" value="second"><span>含 Ti 去重集</span></label>
+      </fieldset>
+    </div>
+    <div class="study-body">
+      <p>固定 DFT 坐标 · 722 个构型，28 种组成</p>
+      <div class="sp-bars">
+        <div class="sp-row">
+          <div><b>GFN1-xTB</b><span>722 / 722</span><strong>100.0%</strong></div>
+          <div class="sp-track" aria-hidden="true"><i style="width:100.0000%"></i></div>
+        </div>
+        <div class="sp-row">
+          <div><b>GFN2-xTB</b><span>638 / 722</span><strong>88.4%</strong></div>
+          <div class="sp-track" aria-hidden="true"><i style="width:88.3657%"></i></div>
+        </div>
+      </div>
+      <p class="study-note">GFN2-xTB 有 84 个构型未收敛。20 种组成的结果完整，涵盖 453 个构型，可分别在组内比较相对能。</p>
+    </div>
+    <div class="study-body">
+      <p>移除 2 个近重复构型后 · 638 个构型，18 种组成</p>
+      <div class="sp-bars">
+        <div class="sp-row">
+          <div><b>GFN1-xTB</b><span>638 / 638</span><strong>100.0%</strong></div>
+          <div class="sp-track" aria-hidden="true"><i style="width:100.0000%"></i></div>
+        </div>
+        <div class="sp-row">
+          <div><b>GFN2-xTB</b><span>557 / 638</span><strong>87.3%</strong></div>
+          <div class="sp-track" aria-hidden="true"><i style="width:87.3041%"></i></div>
+        </div>
+      </div>
+      <p class="study-note">GFN2-xTB 有 81 个构型未收敛。12 种组成的结果完整，涵盖 402 个构型，可分别在组内比较相对能。</p>
+    </div>
+    <div class="study-links"><button type="button" data-entry="ZN-03" data-i="arrow">全库单点</button><button type="button" data-entry="ZN-13" data-i="arrow">配对比较</button><button type="button" data-entry="ZN-06" data-i="arrow">松弛轨迹</button><button type="button" data-entry="ZN-07" data-i="arrow">PBE 复核</button></div>
+  </article>
+  <article class="plot study">
+    <div class="study-top">
+      <h3>低能构型筛选</h3>
+      <fieldset class="scope-toggle" aria-label="选择交叉验证方式">
+        <label><input type="radio" name="rank-scope" value="first" checked><span>留一组成</span></label>
+        <label><input type="radio" name="rank-scope" value="second"><span>留一尺寸</span></label>
+      </fieldset>
+    </div>
+    <div class="study-body">
+      <p>635 个候选 · 统计找回归档 DFT 最低能构型的组成数</p>
+      <table class="hit-table" aria-label="留一组成验证，17 种组成">
+        <thead><tr><th scope="col">排序方法</th><th scope="col">首位命中</th><th scope="col">前三命中</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GFN1 单点能</th><td>4 / 17</td><td>9 / 17</td></tr>
+          <tr><th scope="row">ExtraTrees</th><td>8 / 17</td><td>14 / 17</td></tr>
+          <tr><th scope="row">SOAP 几何</th><td>16 / 17</td><td>17 / 17</td></tr>
+          <tr><th scope="row">SOAP + GFN1</th><td>17 / 17</td><td>17 / 17</td></tr>
+        </tbody>
+      </table>
+      <p class="study-note">两种划分使用同一批构型。仅用 68 个小团簇训练并向更大尺寸外推时，融合模型的前三命中降至 10/11 组。</p>
+    </div>
+    <div class="study-body">
+      <p>635 个候选 · 统计找回归档 DFT 最低能构型的组成数</p>
+      <table class="hit-table" aria-label="留一尺寸验证，17 种组成">
+        <thead><tr><th scope="col">排序方法</th><th scope="col">首位命中</th><th scope="col">前三命中</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GFN1 单点能</th><td>4 / 17</td><td>9 / 17</td></tr>
+          <tr><th scope="row">ExtraTrees</th><td>11 / 17</td><td>15 / 17</td></tr>
+          <tr><th scope="row">SOAP 几何</th><td>14 / 17</td><td>17 / 17</td></tr>
+          <tr><th scope="row">SOAP + GFN1</th><td>17 / 17</td><td>17 / 17</td></tr>
+        </tbody>
+      </table>
+      <p class="study-note">两种划分使用同一批构型。仅用 68 个小团簇训练并向更大尺寸外推时，融合模型的前三命中降至 10/11 组。</p>
+    </div>
+    <div class="study-links"><button type="button" data-entry="ZN-09" data-i="arrow">能量预测</button><button type="button" data-entry="ZN-10" data-i="arrow">构型排序</button><button type="button" data-entry="ZN-11" data-i="arrow">跨尺寸外推</button><button type="button" data-entry="ZN-12" data-i="arrow">轨迹预测</button></div>
+  </article>
+</div>
 <div id="plots" class="plots"></div>
 </section>
 <section class="wrap section" id="completeness" aria-labelledby="completeness-title">
@@ -63,7 +139,7 @@
   <div class="score-card">
     <div class="score-intro">
       <h3>项目整体数据成熟度</h3>
-      <p>当前已有前催化剂构型筛选和均聚活性预测基线。要追溯材料的抗冲性能，还需将聚合实验、链结构、相形态和力学测试对应到同一批树脂。</p>
+      <p>前催化剂低能筛选已在归档构型上完成交叉验证，均聚活性预测已有小样本基线。要追溯材料的抗冲性能，还需将聚合实验、链结构、相形态和力学测试对应到同一批树脂。</p>
     </div>
     <div class="score-head" aria-hidden="true"><span>评估对象</span><span>成熟度</span><span>评估依据</span></div>
     <div class="score-group">
@@ -72,7 +148,7 @@
         <li class="score-line">
           <h4>前催化剂构型筛选</h4>
           <div class="score-bar level-4" role="img" aria-label="4 级，已建立可复现的数据及模型基线"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i class="empty-step"></i></span><b>4 <small>/ 5</small></b></div>
-          <p>722 个 DFT 构型，已建立同组成内相对能预测与构型排序基线。</p>
+          <p>722 个构型的 SOAP + GFN1 相对能预测 MAE 分别为 7.80（留一组成）和 7.53 meV/簇（留一尺寸）。尚待新构型盲测。</p>
         </li>
         <li class="score-line">
           <h4>内给电子体与均聚活性</h4>
