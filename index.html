@@ -11,7 +11,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="sections.css?v=2">
+<link rel="stylesheet" href="sections.css?v=3">
 <link rel="preload" href="cluster.webp" as="image">
 <title>抗冲聚丙烯数据资产库 · PP Atlas</title>
 <script defer src="base.js?v=3"></script>
@@ -139,69 +139,61 @@
       <h3 id="db-title">抗冲聚丙烯跨尺度数据库架构</h3>
       <div class="db-legend"><span class="db-ready">已有一定数据基础</span><span class="db-planned">需要重点建设</span></div>
     </div>
-    <div class="db-tier">
-      <h4><span aria-hidden="true">01</span>催化剂与位点</h4>
-      <div class="db-modules">
-        <div class="db-node db-ready">
-          <span data-i="layers" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>催化剂结构库</h5><p>MgCl₂ 载体、Ti 物种、构型坐标与相对能量</p></div>
-          <span class="db-accessible">已有一定数据基础</span>
-        </div>
-        <div class="db-node db-ready">
-          <span data-i="rings" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>给电子体分子库</h5><p>内外给电子体、骨架、立体化学与构象描述符</p></div>
-          <span class="db-accessible">已有一定数据基础</span>
-        </div>
-        <div class="db-node db-planned">
-          <span data-i="site" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>活性中心与反应路径库</h5><p>活化态 Ti、丙烯配位、插入能垒与链转移路径</p></div>
-          <span class="db-accessible">需要重点建设</span>
-        </div>
-      </div>
+    <div class="db-diagram">
+      <ol class="db-chain" aria-label="跨尺度数据库顺序" role="list">
+        <li class="db-step">
+          <div class="db-node db-ready">
+            <h4>D01 · 催化剂结构数据库</h4>
+            <p>MgCl₂ / Ti / ID / ED / 原子坐标</p>
+            <span class="db-accessible">已有一定数据基础</span>
+          </div>
+          <svg class="db-arrow" aria-hidden="true" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15m-5-5 5 5 5-5"/></svg>
+        </li>
+        <li class="db-step">
+          <div class="db-node db-ready">
+            <h4>D02 · 量子化学与机理数据库</h4>
+            <p>DFT / xTB / 吸附能 / 反应能垒</p>
+            <span class="db-accessible">已有一定数据基础</span>
+          </div>
+          <svg class="db-arrow" aria-hidden="true" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15m-5-5 5 5 5-5"/></svg>
+        </li>
+        <li class="db-step">
+          <div class="db-node db-ready">
+            <h4>D03 · 催化及聚合实验数据库</h4>
+            <p>配方 / 活性 / 位点 / 工艺条件</p>
+            <span class="db-accessible">已有一定数据基础</span>
+          </div>
+          <svg class="db-arrow" aria-hidden="true" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15m-5-5 5 5 5-5"/></svg>
+        </li>
+        <li class="db-step">
+          <div class="db-node db-planned">
+            <h4>D04 · 聚合动力学与粒子数据库</h4>
+            <p>速率 / 传质 / 孔隙 / 破碎</p>
+            <span class="db-accessible">需要重点建设</span>
+          </div>
+          <svg class="db-arrow" aria-hidden="true" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15m-5-5 5 5 5-5"/></svg>
+        </li>
+        <li class="db-step">
+          <div class="db-node db-planned">
+            <h4>D05 · 聚合物链及相结构数据库</h4>
+            <p>MWD / 立构 / EPR / 相形貌</p>
+            <span class="db-accessible">需要重点建设</span>
+          </div>
+          <svg class="db-arrow" aria-hidden="true" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v15m-5-5 5 5 5-5"/></svg>
+        </li>
+        <li class="db-step">
+          <div class="db-node db-planned">
+            <h4>D06 · 材料性能数据库</h4>
+            <p>冲击强度 / 模量 / MFR</p>
+            <span class="db-accessible">需要重点建设</span>
+          </div>
+        </li>
+      </ol>
+      <ul class="db-fields" aria-label="六个数据库的共用字段" role="list">
+        <li>来源</li><li>标识符</li><li>批次</li><li>条件</li><li>单位</li><li>版本</li><li>质控</li>
+      </ul>
     </div>
-    <div class="db-connect"><div class="db-keys"><span>催化剂 ID</span><span>给电子体 ID</span><span>结构 ID</span></div></div>
-    <div class="db-tier">
-      <h4><span aria-hidden="true">02</span>制备与聚合</h4>
-      <div class="db-modules">
-        <div class="db-node db-ready">
-          <span data-i="flask" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>催化剂制备与表征库</h5><p>制备路线、组成、颗粒形貌与孔结构</p></div>
-          <span class="db-accessible">已有一定数据基础</span>
-        </div>
-        <div class="db-node db-ready">
-          <span data-i="chart" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>聚合实验与动力学库</h5><p>聚合条件、表观活性、产率与时间序列</p></div>
-          <span class="db-accessible">已有一定数据基础</span>
-        </div>
-        <div class="db-node db-planned">
-          <span data-i="box" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>粒子生长与传递库</h5><p>颗粒破碎、粒径演化、传热与传质</p></div>
-          <span class="db-accessible">需要重点建设</span>
-        </div>
-      </div>
-    </div>
-    <div class="db-connect"><div class="db-keys"><span>制备批次 ID</span><span>聚合实验 ID</span><span>树脂批次 ID</span></div></div>
-    <div class="db-tier">
-      <h4><span aria-hidden="true">03</span>聚合物与性能</h4>
-      <div class="db-modules">
-        <div class="db-node db-ready">
-          <span data-i="rings" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>链结构与模拟物性库</h5><p>分子量及分布、立构规整度与聚烯烃模拟物性</p></div>
-          <span class="db-accessible">已有一定数据基础</span>
-        </div>
-        <div class="db-node db-planned">
-          <span data-i="layers" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>橡胶相与界面库</h5><p>乙丙橡胶相含量、相区尺寸、分散度与界面结构</p></div>
-          <span class="db-accessible">需要重点建设</span>
-        </div>
-        <div class="db-node db-planned">
-          <span data-i="chart" class="db-symbol" aria-hidden="true"></span>
-          <div><h5>材料性能与验证库</h5><p>冲击强度、弯曲模量、熔体质量流动速率与测试条件</p></div>
-          <span class="db-accessible">需要重点建设</span>
-        </div>
-      </div>
-    </div>
-    <figcaption class="db-tip" data-i="info">建议用标识符关联各库，保留构型、实验和树脂批次间的对应关系。图中连线表示拟建立的关联，只有核实样本对应关系后才能合并建模。</figcaption>
+    <figcaption class="db-tip" data-i="info">右侧七项为各库共用的记录字段。各库拟通过催化剂 ID、给电子体 ID、结构 ID、制备批次 ID、聚合实验 ID 和树脂批次 ID 建立关联。</figcaption>
   </figure>
 </section>
 
