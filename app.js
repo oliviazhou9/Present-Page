@@ -98,7 +98,7 @@ function viewer(m){
  let xyz=m.atoms.map(a=>a.slice(1)),pt;
  const colors={Mg:['#8ad6c2','#058877','#03463f'],Cl:['white','#c2d2d7','#779096'],Ti:['#ffe0a8','#f3903b','#a44e10']};
  function draw(){
-  let W=el.width=1200,H=el.height=760,s=H/17;
+  let W=el.width=1200,H=el.height=760,s=H/16.1;
   let pos=xyz.map(([x,y,z])=>[x*s+W/2,H/2-y*s,z]);
   let queue=pos.map(([x,y,z],i)=>[z,()=>{let t=m.atoms[i][0],r=s*m.radius[t],c=colors[t];const gr=g.createRadialGradient(x-r*.36,y-r*.44,1,x,y,r);gr.addColorStop(0,c[0]);gr.addColorStop(.55,c[1]);gr.addColorStop(1,c[2]);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}]);
   for(const [i,j] of m.bonds){
@@ -117,8 +117,8 @@ function viewer(m){
 }
 (async()=>{
  try{
-  const preview=location.search==='?preview'&&window.opener;
-  if(preview){const pending=JSON.parse(localStorage.getItem('pp-atlas-preview')||'null');if(pending){render(pending);$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
+  const preview=location.search==='?preview'&&window.parent!==window;
+  if(preview){const pending=JSON.parse(sessionStorage.getItem('pp-atlas-preview')||'null');if(pending){render(pending);$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
   render(await getData());
   if(/^#(catalog|sources|coverage)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
  }catch(e){$('#failure').hidden=false;$('#failure').innerHTML=esc(e.message)+'。请刷新，或直接查看 <a href="catalog.json">目录文件</a>。'}
