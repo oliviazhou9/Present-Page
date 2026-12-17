@@ -115,6 +115,15 @@ function viewer(m){
   const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window;
   if(preview){const pending=JSON.parse(sessionStorage.getItem('pp-atlas-preview')||'null');if(pending){render(clean(pending));$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
   render(await getData());
-  if(/^#(catalog|coverage|completeness|architecture)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
+  if(/^#(catalog|coverage|completeness|architecture)$/.test(location.hash)){
+   const hash=location.hash;
+   // Align once the dynamic rows and coverage plots have taken up their space.
+   requestAnimationFrame(()=>{
+    if(location.hash!==hash)return;
+    $(hash).scrollIntoView({behavior:'instant',block:'start'});
+    updateNav()
+   })
+  }
  }catch(e){$('#failure').hidden=false;$('#failure').innerHTML=esc(e.message)+'。请刷新，或直接查看 <a href="catalog.json">目录文件</a>。'}
+ finally{requestAnimationFrame(()=>document.documentElement.classList.add('anchors-ready'))}
 })();

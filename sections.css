@@ -23,6 +23,8 @@
 @media (max-width:335px){
   .atlas-nav a{font-size:12px}
 }
+/* The catalogue changes the height above an initial fragment when it loads. */
+:root:not(.anchors-ready){scroll-behavior:auto;overflow-anchor:none}
 .score-card,.db-figure{
   margin:0;background:white;border:1px solid var(--line);border-radius:14px;
   --pad:clamp(20px,2.2vw,30px);
