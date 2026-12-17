@@ -148,7 +148,7 @@ $('#export').onclick=()=>{if(!dirty||apply())exportJSON()};
 $('#alt').onclick=e=>{e.preventDefault();exportJSON()};
 $('#preview').onclick=()=>{
  if(dirty&&!apply())return;
- try{sessionStorage.setItem('pp-atlas-preview',JSON.stringify(draft));$('#previewFrame').src='./?preview';$('#previewBox').showModal()}catch{error('预览需要允许本网站使用浏览器会话存储。')}
+ try{sessionStorage.setItem('pp-atlas-preview',JSON.stringify(draft));$('#previewFrame').src='./index.html?preview='+Date.now();$('#previewBox').showModal()}catch{error('预览需要允许本网站使用浏览器会话存储。')}
 };
 $('#phone').onclick=()=>$('#previewFrame').style.width='min(390px,100%)';
 $('#desktop').onclick=()=>$('#previewFrame').style.width='100%';

@@ -117,7 +117,7 @@ function viewer(m){
 }
 (async()=>{
  try{
-  const preview=location.search==='?preview'&&window.parent!==window;
+  const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window;
   if(preview){const pending=JSON.parse(sessionStorage.getItem('pp-atlas-preview')||'null');if(pending){render(pending);$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
   render(await getData());
   if(/^#(catalog|sources|coverage)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
