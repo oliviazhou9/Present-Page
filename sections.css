@@ -1,4 +1,13 @@
 /* Keep the site name and share button clear of the extended navigation. */
+.bar .brand{font-size:clamp(18px,1.92vw,23px);letter-spacing:-.025em;white-space:nowrap}
+.bar .brand small{font-size:14px;font-weight:600;color:var(--green);letter-spacing:normal}
+@media (max-width:760px){
+  .bar .brand{font-size:clamp(15px,4.4vw,20px)}
+  .bar .brand small{font-size:13px}
+}
+@media (max-width:410px), (min-width:761px) and (max-width:840px){
+  .bar .brand small{display:block;margin-top:2px;font-size:12px}
+}
 @media (min-width:761px){
   .bar:has(.atlas-nav){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px}
   .atlas-nav{position:static;transform:none;justify-content:center;gap:clamp(15px,calc(5vw - 26px),42px)}
@@ -7,7 +16,7 @@
   .bar:has(.atlas-nav){gap:10px}
   .atlas-nav{gap:clamp(10px,1.5vw,14px)}
   .atlas-nav a{font-size:14px}
-  .bar:has(.atlas-nav) .brand{font-size:21px;gap:6px}
+  .bar:has(.atlas-nav) .brand{gap:6px}
   .atlas-nav + #share{padding-inline:12px;font-size:13px}
 }
 @media (max-width:760px){
