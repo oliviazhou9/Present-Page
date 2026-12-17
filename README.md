@@ -6,8 +6,8 @@
 
 ## 如何更新
 
-1. 打开 [维护目录](https://oliviazhou9.github.io/Present-Page/manage.html)，选择条目进行编辑，或点击「新增资产」。维护工具还可修改首页文字、图表和数据缺口。点击「保存到本机草稿」并预览。
-2. 批量维护可下载带已有数据的 CSV 模板，使用 Excel 编辑后另存为 UTF-8 CSV，再导入。编号相同的行会更新，新的编号会追加。请保留未改动的列。删除操作在单项表单内完成。完整备份和恢复请用 JSON。
+1. 打开 [维护目录](https://oliviazhou9.github.io/Present-Page/manage.html)，选择条目进行编辑，或点击「新增资产」。维护工具还可修改首页文字和图表。点击「保存到本机草稿」并预览。
+2. 批量维护可下载带已有数据的 CSV 模板，使用 Excel 编辑后另存为 UTF-8 CSV，再导入。编号相同的行会更新，新的编号会追加。请保留模板的 11 列。导入旧版表格或 JSON 时只保留当前公开字段，请另存原文件。删除操作在单项表单内完成。完整备份和恢复请用 JSON。
 3. 点击「发布到 GitHub」并检查变更清单。「复制并打开 GitHub」会将完整 JSON 放在剪贴板中。登录有写入权限的 GitHub 账号，在 [catalog.json 编辑区](https://github.com/oliviazhou9/Present-Page/edit/gh-pages/catalog.json) 内全选、粘贴，检查差异，点击 **Commit changes…** 并直接提交至 **gh-pages**。
 4. 如果浏览器不允许访问剪贴板，可导出名为 catalog.json 的文件，到 [上传页](https://github.com/oliviazhou9/Present-Page/upload/gh-pages) 替换根目录的同名文件并提交。不要上传备份、临时文件或含未公开原始数据的表格。
 5. [Pages 部署](https://github.com/oliviazhou9/Present-Page/actions) 完成后，打开原地址刷新核对。在另一台设备工作前请确认已提交或保存了 JSON 备份。需要回退时可查阅 [版本历史](https://github.com/oliviazhou9/Present-Page/commits/gh-pages/catalog.json)。
