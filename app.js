@@ -65,7 +65,7 @@ async function share(url,detail=false){
 }
 function updateNav(){
  const links=[...document.querySelectorAll('nav a')];let idx=0;
- links.forEach((a,i)=>{if($(a.hash).getBoundingClientRect().top<=window.innerHeight*.3)idx=i});
+ links.forEach((a,i)=>{if($(a.hash).getBoundingClientRect().top<=Math.max(145,window.innerHeight*.3))idx=i});
  if(window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)idx=links.length-1;
  links.forEach((a,i)=>{a.classList.toggle('active',i===idx);if(i===idx)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
@@ -83,6 +83,7 @@ document.addEventListener('click',e=>{
  if(el.dataset.entry){history.pushState(null,'','#asset/'+el.dataset.entry);navigate()}
 });
 window.addEventListener('hashchange',()=>{if(data)navigate()});window.addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('resize',updateNav);
 $('#model').onclick=async()=>{
  modal('三维结构  /  8MgCl2_2TiCl4_0','<h2 id="sheetTitle">(MgCl₂)₈(TiCl₄)₂ 团簇</h2><canvas id="spin" tabindex="0" aria-label="团簇模型，拖动或使用方向键旋转"></canvas><div class="rot"><span>拖动或按方向键旋转</span><button id="restore">复位</button></div><p>绿色为 Mg，银灰色为 Cl，橙色为 Ti。连线按金属与 Cl 之间 3.0 Å 的距离截断绘制。球的大小仅用于区分元素。</p><p>模型基于 DFT 优化结构，经平移、旋转和重新渲染，保留原子间的相对位置。</p>');
  try{const m=await (await fetch('model.json')).json();if($('#spin'))viewer(m)}catch{if($('#spin'))$('#spin').outerHTML='<img src="cluster.webp" alt="团簇结构">';if($('.rot'))$('.rot').hidden=true}
@@ -114,6 +115,6 @@ function viewer(m){
   const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window;
   if(preview){const pending=JSON.parse(sessionStorage.getItem('pp-atlas-preview')||'null');if(pending){render(clean(pending));$('#share').hidden=true;$('#stamp').prepend('本地预览 · ');return}}
   render(await getData());
-  if(/^#(catalog|coverage)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
+  if(/^#(catalog|coverage|completeness|architecture)$/.test(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
  }catch(e){$('#failure').hidden=false;$('#failure').innerHTML=esc(e.message)+'。请刷新，或直接查看 <a href="catalog.json">目录文件</a>。'}
 })();

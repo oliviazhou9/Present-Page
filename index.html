@@ -11,16 +11,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="sections.css?v=1">
 <link rel="preload" href="cluster.webp" as="image">
 <title>抗冲聚丙烯数据资产库 · PP Atlas</title>
 <script defer src="base.js?v=3"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="app.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#catalog">跳到数据目录</a>
 <header><div class="wrap bar">
 <a href="#overview" class="brand"><img src="mark.svg" width="36" height="38" alt="">PP Atlas</a>
-<nav aria-label="主导航"><a href="#overview" class="active">项目概览</a><a href="#catalog">数据目录</a><a href="#coverage">数据覆盖</a></nav>
+<nav class="atlas-nav" aria-label="主导航"><a href="#overview" class="active">项目概览</a><a href="#catalog">数据目录</a><a href="#coverage">数据覆盖</a><a href="#completeness">完整度评估</a><a href="#architecture">数据架构</a></nav>
 <button id="share" class="btn light" data-i="share">分享页面</button>
 </div></header>
 <main>
@@ -54,6 +55,156 @@
 <section class="wrap section" id="coverage"><div class="sectionTitle"><h2>数据覆盖</h2></div>
 <div id="plots" class="plots"></div>
 </section>
+<section class="wrap section" id="completeness" aria-labelledby="completeness-title">
+  <div class="sectionTitle">
+    <h2 id="completeness-title">完整度评估</h2>
+    <span class="date" data-i="date">阶段初评 · 2026.12.17</span>
+  </div>
+  <div class="score-card">
+    <div class="score-intro">
+      <h3>项目整体数据成熟度</h3>
+      <p>当前已有前催化剂构型筛选和均聚活性预测基线。要追溯材料的抗冲性能，还需将聚合实验、链结构、相形态和力学测试对应到同一批树脂。</p>
+    </div>
+    <div class="score-head" aria-hidden="true"><span>评估对象</span><span>成熟度</span><span>评估依据</span></div>
+    <div class="score-group">
+      <h3>催化剂结构与机理</h3>
+      <ul>
+        <li class="score-line">
+          <h4>前催化剂构型筛选</h4>
+          <div class="score-bar level-4" role="img" aria-label="4 级，已建立可复现的数据及模型基线"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i class="empty-step"></i></span><b>4 <small>/ 5</small></b></div>
+          <p>722 个 DFT 构型，已建立同组成内相对能预测与构型排序基线。</p>
+        </li>
+        <li class="score-line">
+          <h4>内给电子体与均聚活性</h4>
+          <div class="score-bar level-4" role="img" aria-label="4 级，已建立可复现的数据及模型基线"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i class="empty-step"></i></span><b>4 <small>/ 5</small></b></div>
+          <p>22 种内给电子体对应 44 条均聚记录，已按给电子体分组验证模型。</p>
+        </li>
+        <li class="score-line">
+          <h4>活化态 Ti 与插入能垒</h4>
+          <div class="score-bar level-0" role="img" aria-label="0 级，暂无可核实数据"><span aria-hidden="true"><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i></span><b>0 <small>/ 5</small></b></div>
+          <p>1,760 个 Ti 局部环境取自前催化剂，缺少对应的活化态和插入能垒。</p>
+        </li>
+      </ul>
+    </div>
+    <div class="score-group">
+      <h3>聚合过程与动力学</h3>
+      <ul>
+        <li class="score-line">
+          <h4>催化剂制备与聚合产率</h4>
+          <div class="score-bar level-3" role="img" aria-label="3 级，已完成初步建模"><span aria-hidden="true"><i></i><i></i><i></i><i class="empty-step"></i><i class="empty-step"></i></span><b>3 <small>/ 5</small></b></div>
+          <p>10 种前催化剂和 8 种配方分别建模，活性归一化口径仍需核对。</p>
+        </li>
+        <li class="score-line">
+          <h4>聚合动力学</h4>
+          <div class="score-bar level-2" role="img" aria-label="2 级，少量可用数据"><span aria-hidden="true"><i></i><i></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i></span><b>2 <small>/ 5</small></b></div>
+          <p>7 种给电子体各有 3 个均聚时间点，可比较区间平均活性。</p>
+        </li>
+        <li class="score-line">
+          <h4>粒子生长与破碎</h4>
+          <div class="score-bar level-1" role="img" aria-label="1 级，文献线索"><span aria-hidden="true"><i></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i></span><b>1 <small>/ 5</small></b></div>
+          <p>已有粒子生长模型的文献线索，尚缺同一批颗粒的连续观测。</p>
+        </li>
+      </ul>
+    </div>
+    <div class="score-group">
+      <h3>链结构与材料性能</h3>
+      <ul>
+        <li class="score-line">
+          <h4>聚烯烃模拟物性</h4>
+          <div class="score-bar level-2" role="img" aria-label="2 级，少量可用数据"><span aria-hidden="true"><i></i><i></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i></span><b>2 <small>/ 5</small></b></div>
+          <p>筛得 26 条模拟记录，涉及 5 种重复单元骨架，个别物性字段缺失。</p>
+        </li>
+        <li class="score-line">
+          <h4>乙丙橡胶相与界面</h4>
+          <div class="score-bar level-0" role="img" aria-label="0 级，暂无可核实数据"><span aria-hidden="true"><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i></span><b>0 <small>/ 5</small></b></div>
+          <p>尚无同批次的橡胶相组成、序列分布与相区粒径配对记录。</p>
+        </li>
+        <li class="score-line">
+          <h4>抗冲性能与刚韧平衡</h4>
+          <div class="score-bar level-0" role="img" aria-label="0 级，暂无可核实数据"><span aria-hidden="true"><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i><i class="empty-step"></i></span><b>0 <small>/ 5</small></b></div>
+          <p>尚无可关联至同一批树脂的冲击强度与弯曲模量实测值。</p>
+        </li>
+      </ul>
+    </div>
+    <div class="score-note">
+      <p>依据现有数据目录、模型和验证记录进行初评。0–5 级衡量数据成熟度，与项目完成百分比无关。</p>
+      <ol start="0" class="score-key"><li><b>0</b>暂无可核实数据</li><li><b>1</b>文献线索</li><li><b>2</b>少量可用数据</li><li><b>3</b>已完成初步建模</li><li><b>4</b>已建立可复现的数据及模型基线</li><li><b>5</b>经过独立验证、可持续扩展</li></ol>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="architecture" aria-labelledby="architecture-title">
+  <div class="sectionTitle"><h2 id="architecture-title">数据架构</h2></div>
+  <figure class="db-figure" aria-labelledby="db-title">
+    <div class="db-top">
+      <h3 id="db-title">抗冲聚丙烯跨尺度数据库架构</h3>
+      <div class="db-legend"><span class="db-ready">已有一定数据基础</span><span class="db-planned">需要重点建设</span></div>
+    </div>
+    <div class="db-tier">
+      <h4><span aria-hidden="true">01</span>催化剂与位点</h4>
+      <div class="db-modules">
+        <div class="db-node db-ready">
+          <span data-i="layers" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>催化剂结构库</h5><p>MgCl₂ 载体、Ti 物种、构型坐标与相对能量</p></div>
+          <span class="db-accessible">已有一定数据基础</span>
+        </div>
+        <div class="db-node db-ready">
+          <span data-i="rings" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>给电子体分子库</h5><p>内外给电子体、骨架、立体化学与构象描述符</p></div>
+          <span class="db-accessible">已有一定数据基础</span>
+        </div>
+        <div class="db-node db-planned">
+          <span data-i="site" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>活性中心与反应路径库</h5><p>活化态 Ti、丙烯配位、插入能垒与链转移路径</p></div>
+          <span class="db-accessible">需要重点建设</span>
+        </div>
+      </div>
+    </div>
+    <div class="db-connect"><div class="db-keys"><span>催化剂 ID</span><span>给电子体 ID</span><span>结构 ID</span></div></div>
+    <div class="db-tier">
+      <h4><span aria-hidden="true">02</span>制备与聚合</h4>
+      <div class="db-modules">
+        <div class="db-node db-ready">
+          <span data-i="flask" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>催化剂制备与表征库</h5><p>制备路线、组成、颗粒形貌与孔结构</p></div>
+          <span class="db-accessible">已有一定数据基础</span>
+        </div>
+        <div class="db-node db-ready">
+          <span data-i="chart" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>聚合实验与动力学库</h5><p>聚合条件、表观活性、产率与时间序列</p></div>
+          <span class="db-accessible">已有一定数据基础</span>
+        </div>
+        <div class="db-node db-planned">
+          <span data-i="box" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>粒子生长与传递库</h5><p>颗粒破碎、粒径演化、传热与传质</p></div>
+          <span class="db-accessible">需要重点建设</span>
+        </div>
+      </div>
+    </div>
+    <div class="db-connect"><div class="db-keys"><span>制备批次 ID</span><span>聚合实验 ID</span><span>树脂批次 ID</span></div></div>
+    <div class="db-tier">
+      <h4><span aria-hidden="true">03</span>聚合物与性能</h4>
+      <div class="db-modules">
+        <div class="db-node db-ready">
+          <span data-i="rings" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>链结构与模拟物性库</h5><p>分子量及分布、立构规整度与聚烯烃模拟物性</p></div>
+          <span class="db-accessible">已有一定数据基础</span>
+        </div>
+        <div class="db-node db-planned">
+          <span data-i="layers" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>橡胶相与界面库</h5><p>乙丙橡胶相含量、相区尺寸、分散度与界面结构</p></div>
+          <span class="db-accessible">需要重点建设</span>
+        </div>
+        <div class="db-node db-planned">
+          <span data-i="chart" class="db-symbol" aria-hidden="true"></span>
+          <div><h5>材料性能与验证库</h5><p>冲击强度、弯曲模量、熔体质量流动速率与测试条件</p></div>
+          <span class="db-accessible">需要重点建设</span>
+        </div>
+      </div>
+    </div>
+    <figcaption class="db-tip" data-i="info">建议用标识符关联各库，保留构型、实验和树脂批次间的对应关系。图中连线表示拟建立的关联，只有核实样本对应关系后才能合并建模。</figcaption>
+  </figure>
+</section>
+
 </main>
 <footer><div class="wrap"><a href="#overview" class="brand"><img src="mark.svg" width="26" height="28" alt="">PP Atlas</a><span>抗冲聚丙烯数据资产库</span><a class="up" href="#overview" data-i="up">返回顶部</a></div></footer>
 <dialog id="detail" aria-labelledby="sheetTitle"><div class="dialogHead"><span id="dMeta"></span><button class="plain" id="close" data-i="close" aria-label="关闭"></button></div><div id="body"></div></dialog>
