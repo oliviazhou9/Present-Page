@@ -90,3 +90,10 @@ nav{gap:20px}.heroText{padding-block:45px}.heroText p{font-size:15px}.metric b{f
 .metric{padding-left:0;gap:8px}.metric:nth-child(2n){padding-left:7%}.tile{width:32px;height:34px}.metric small{font-size:11px}.metrics{padding:0 10px}.search input{font-size:12px}.tabs button{padding-inline:8px}.date .ic{display:none}.dfoot{flex-wrap:wrap}.btn{padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:760px){
+ .tabs{overflow:visible;justify-content:space-between;gap:2px;flex-wrap:wrap}
+ .tabs button{padding:6px 7px;font-size:12.5px}
+ .search{flex:1 1 auto;min-width:0}.search input{min-width:0;padding-right:3px}.select{flex:0 0 auto}.select select{min-width:114px}
+}
+@media(max-width:414px){.tabs button{padding:6px 5px;font-size:12px}}
+@media(max-width:366px){.tabs{justify-content:flex-start}.tabs button{padding:6px 8px}.search input{padding-left:27px}.select select{min-width:103px;font-size:12px;padding-left:27px}}

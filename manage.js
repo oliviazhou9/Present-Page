@@ -80,7 +80,7 @@ function apply(){
 }
 function choose(i){
  if(dirty&&!confirm('离开将丢弃本表单未保存的改动。要继续吗？')){menu.value=current;return}
- show(i);form.scrollIntoView({block:'nearest'})
+ show(i);if(form.getBoundingClientRect().top<68)form.scrollIntoView({block:'start'})
 }
 form.oninput=()=>{dirty=true;status()};form.onsubmit=e=>{e.preventDefault();if(apply())toast('表单已确认，尚未发布')};
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b)choose(Number(b.dataset.index))};
@@ -160,6 +160,11 @@ $('#prep').onclick=async()=>{
   validate(draft);let fresh=await getData();
   if(encode(fresh)===encode(draft)){toast('草稿与线上目录一致，无需提交');online=fresh;base=encode(fresh);status();return}
   if(encode(fresh)!==base){online=fresh;status();if(!confirm('线上目录已变化。请先导出草稿并检查差异，以免覆盖其他修改。仍要查看发布步骤吗？'))return}
+  const c=draft.coverage;
+  if(c){
+   const inconsistencies=[['ZN-01',c.ti.reduce((a,b)=>a+b,0)],['ZN-02',c.ti.reduce((a,b,i)=>a+i*b,0)],['MD-01',c.sizes.reduce((a,b)=>a+b,0)]].filter(([id,count])=>draft.assets.find(x=>x.id===id)?.count!==count);
+   if(inconsistencies.length&&!confirm('这些条目与图表统计范围可能不一致，建议核对首页图表。\n'+inconsistencies.map(([id,n])=>id+'，图表合计 '+n).join('\n')+'\n仍要查看发布步骤吗？'))return
+  }
   const changes=difference();$('#review').textContent=draft.assets.length+' 项资产 · '+(changes.join('、')||'目录顺序或日期有变化')+'。本页不会自动提交。';$('#copytext').hidden=true;
   $('#copy').textContent='复制并打开 GitHub';$('#publish').showModal()
  }catch(e){error(e)}
@@ -175,7 +180,7 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
   online=await getData();draft=clone(online);base=encode(online);
   try{
    const saved=JSON.parse(localStorage.getItem(storeKey)||'null');
-   if(saved&&encode(saved.draft)!==base){draft=clean(saved.draft);base=saved.base}
+   if(saved&&encode(saved.draft)!==saved.base&&encode(saved.draft)!==base){draft=clean(saved.draft);base=saved.base}
   }catch{toast('无法读取本机草稿，已加载线上目录')}
   $('#controls').hidden=false;show(-1)
  }catch(e){$('#status').textContent='无法打开目录，请刷新重试。'+e.message}
